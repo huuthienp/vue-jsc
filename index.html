@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="./assets/water.dark.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "vue": "./assets/vue.esm-browser.js",
+          "vue_": "https://unpkg.com/vue@3.5.33/dist/vue.esm-browser.prod.js"
+        }
+      }
+    </script>
+    <script src="./assets/index.mjs" type="module"></script>
+  </head>
+  <body>
+    <h1>GREETING</h1>
+    <p>{{ greeting }}</p>
+    <RevBtn></RevBtn>
+    <button @click="greeting=greeting.toUpperCase()">SHOUT</button>
+    <p v-if="verbose"><code>{{ helloVueProps }}</code></p>
+    <input type="text" name="suffix" @change="dataHandlers.setSuffixFromInput" />
+    <HelloVue></HelloVue>
+    <p style="color: blue">{{ root }}</p>
+  </body>
+</html>
