@@ -1,9 +1,10 @@
 export class VueJSC {
   static scopeConfig = {
     delimiter: '-',
+    length: 7,
     name: '',
-    placeholder: '--v-scope--',
-    prefix: 'data-v',
+    placeholder: 'data-to-be-scoped-or-not-to-be',
+    prefix: 'data-v-is',
   }; /* static scopeConfig */
 
   constructor({

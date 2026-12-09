@@ -1,5 +1,5 @@
-[--v-scope--],
-[--v-scope--] * {
+[data-to-be-scoped-or-not-to-be],
+[data-to-be-scoped-or-not-to-be] * {
   color: red;
   font-weight: bold;
 }
