@@ -1,49 +1,40 @@
 import { createApp } from 'vue';
-import data from './.app/data.mjs';
+import data, { reverseMsg, setSuffixFromInput } from './.app/data.mjs';
 import HelloVue from './.app/ui/Hello/definition.mjs';
+import RevBtn from './.app/ui/Reverse/definition.mjs';
 import { addStyle } from './.app/lib/utils.mjs';
+import { registrationWrapper } from './.app/lib/vue-petit-composant.mjs';
 
 const container = document.body;
 
-const dataHandlers = {
-  setSuffixFromInput() {
-    data.suffix.value = document.querySelector('input[name="suffix"]').value.trim();
-  },
-  reverseMsg() {
-    data.greeting.value = data.greeting.value.split('').reverse().join('');
-    data.base.value = data.base.value.split('').reverse().join('');
-  },
-};
+RevBtn.addProps({ reverseMsg });
 
-const RevBtn = {
-  props: Object.keys(dataHandlers),
-  tagName: 'revbtn',
-  template: /*html*/ `<button @click="reverseMsg">REVERSE</button>`,
-};
+const components = registrationWrapper(
+  HelloVue,
+  RevBtn
+); /* wraps these in app-compatible objects */
 
-container.querySelector(RevBtn.tagName).setAttribute('v-bind', 'dataHandlers');
+const app = createApp({
+  components,
+  setup() {
+    return {
+      ...data,
+      reverseMsg,
+      setSuffixFromInput,
+      helloVueProps: HelloVue.props,
+    };
+  } /* setup */,
+  mounted() {
+    addStyle(HelloVue.style);
+  } /* mounted */,
+}); /* createApp */
+
+container
+  .querySelector(RevBtn.tagName)
+  .setAttribute('v-bind', '{ reverseMsg }');
+
 container
   .querySelector(HelloVue.tagName)
   .setAttribute('v-bind', 'helloVueProps');
 
-data.suffix.value = document.querySelector('input[name="suffix"]').value;
-
-createApp({
-  components: {
-    [RevBtn.tagName]: RevBtn,
-    [HelloVue.tagName]: {
-      props: Object.keys(HelloVue.props),
-      template: HelloVue.template,
-    },
-  } /* hyphene is added before any upper-case letter in tag name */,
-  setup() {
-    return {
-      ...data,
-      dataHandlers,
-      helloVueProps: HelloVue.props,
-    };
-  },
-  mounted() {
-    addStyle(HelloVue.style);
-  },
-}).mount(container);
+app.mount(container);

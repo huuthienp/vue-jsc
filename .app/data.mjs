@@ -11,3 +11,13 @@ const data = {
   verbose: true,
 };
 export default data;
+
+export function reverseMsg() {
+  data.greeting.value = data.greeting.value.split('').reverse().join('');
+}
+
+export function setSuffixFromInput() {
+  data.suffix.value = document
+    .querySelector('input[name="suffix"]')
+    .value.trim();
+}

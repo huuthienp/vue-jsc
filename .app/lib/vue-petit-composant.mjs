@@ -4,9 +4,10 @@ export default class VuePetitComposant {
   static assetNames = {
     style: 'style.css',
     template: 'template.html',
-  };
+  }; /* static assetNames */
 
   static scopeConfig = {
+    algorithm: 'sha-256',
     delimiter: '-',
     length: 7,
     placeholder: 'data-to-be-scoped-or-not-to-be',
@@ -37,38 +38,45 @@ export default class VuePetitComposant {
     baseUrl = null,
     scoped = false,
   }) {
+    const { assetNames, scopeConfig } = VuePetitComposant;
     if (baseUrl) {
       const assets = await loadAssetsHttp(baseUrl, {
-        names: VuePetitComposant.assetNames,
+        names: assetNames,
       });
       Object.assign(this, assets);
     } /* load style and template from one location via http */
 
-    this.scope = scoped ? await this.useScope() : '';
+    const scope = scoped ? await this.useScope() : '';
+    Object.assign(this, { scope });
 
-    ['style', 'template'].map(key => {
-      const scopedAsset = this[key].replaceAll(
-        VuePetitComposant.scopeConfig.placeholder,
+    ['style', 'template'].map(asset => {
+      const scopedAsset = this[asset].replaceAll(
+        scopeConfig.placeholder,
         this.scope
       );
-      this[key] = scopedAsset;
-    }); // writes scope, or just removes scope placeholder, in style and template
+      Object.assign(this, { [asset]: scopedAsset });
+    }); // writes scope, or just removes scope placeholder, in assets
   } /* async method setup */
 
   async useScope() {
-    const { delimiter, length, prefix } = VuePetitComposant.scopeConfig;
-    const hash = await hashText(this.tagName, { algorithm: 'sha-256' });
+    const { algorithm, delimiter, length, prefix } =
+      VuePetitComposant.scopeConfig;
+
+    const hash = await hashText(this.tagName, { algorithm });
+
     const scope = [
       prefix,
       this.tagName,
       hash.slice(-1 * length), // get trailing of hash
     ].join(delimiter);
+
     return scope;
   } /* async method useScope */
 } /* class VuePetitComposant */
 
 export function registrationWrapper(...composants) {
   const result = Object.create(null);
+
   for (const comp of composants) {
     const { tagName, props, template } = comp;
     Object.assign(result, {
@@ -77,6 +85,6 @@ export function registrationWrapper(...composants) {
         template,
       },
     });
-  }
+  } /* loop through composants */
   return result;
-}
+} /* function registrationWrapper */
