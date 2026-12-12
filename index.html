@@ -18,7 +18,7 @@
     <button @click="greeting=greeting.toUpperCase()">SHOUT</button>
     <p v-if="verbose"><code>{{ helloVueProps }}</code></p>
     <input type="text" name="suffix" @change="dataHandlers.setSuffixFromInput" />
-    <HelloVue></HelloVue>
     <p style="color: blue">{{ root }}</p>
+    <hello-vue></hello-vue>
   </body>
 </html>

@@ -1,17 +1,13 @@
-import { VueJSC } from '../../lib/utils.mjs';
+import VuePC from '../../lib/vue-petit-composant.mjs';
 import data from '../../data.mjs';
 
-const HelloVue = new VueJSC({
-  style: await (await fetch(new URL('Hello.vue.css', import.meta.url))).text(),
-  tagName: 'hellovue',
-  template: await (
-    await fetch(new URL('Hello.vue.html', import.meta.url))
-  ).text(),
-}); /* HelloVue = new VueJSC() */
-
+const HelloVue = new VuePC('hello-vue');
 export default HelloVue;
 
-HelloVue.useScope(true);
+await HelloVue.setup({
+  baseUrl: import.meta.url,
+  scoped: true,
+});
 
 const { base, count, greeting, root, suffix } = data;
 
