@@ -1,5 +1,5 @@
-import { VueJSC } from './utils.mjs';
-import data from './index.data.mjs';
+import { VueJSC } from '../../lib/utils.mjs';
+import data from '../../data.mjs';
 
 const HelloVue = new VueJSC({
   style: await (await fetch(new URL('Hello.vue.css', import.meta.url))).text(),

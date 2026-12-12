@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
-import data from './index.data.mjs';
+import data from './.app/data.mjs';
 import HelloVue from './.app/ui/Hello/definition.mjs';
-import { addStyle } from './utils.mjs';
+import { addStyle } from './.app/lib/utils.mjs';
 
 const container = document.body;
 
