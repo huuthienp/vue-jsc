@@ -1,23 +1,28 @@
 import { ref } from 'vue';
 
-const root = 'Good day, World';
-
-const data = {
-  base: ref(root),
-  count: ref(0),
-  greeting: ref(root),
-  root,
-  suffix: ref(''),
-  verbose: true,
-};
+const data = Object.create(null);
 export default data;
 
+const root = 'Good day, World';
+const base = ref(root);
+const count = ref(0);
+const greeting = ref(root);
+const suffix = ref('');
+const verbose = true;
+
+Object.assign(data, {
+  base,
+  count,
+  greeting,
+  root,
+  suffix,
+  verbose,
+}); /* assign data */
+
 export function reverseMsg() {
-  data.greeting.value = data.greeting.value.split('').reverse().join('');
-}
+  greeting.value = greeting.value.split('').reverse().join('');
+} /* function reverseMsg */
 
 export function setSuffixFromInput() {
-  data.suffix.value = document
-    .querySelector('input[name="suffix"]')
-    .value.trim();
-}
+  suffix.value = document.querySelector('input[name="suffix"]').value.trim();
+} /* function setSuffixFromInput */
