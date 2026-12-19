@@ -13,12 +13,16 @@
   </head>
   <body>
     <h1>GREETING</h1>
-    <p>{{ greeting }}</p>
-    <reverse-button></reverse-button>
-    <button @click="greeting=greeting.toUpperCase()">SHOUT</button>
-    <p v-if="verbose"><code>{{ helloVueProps }}</code></p>
     <p style="color: blue">{{ root }}</p>
-    <input type="text" name="suffix" @change="setSuffixFromInput">
-    <hello-vue></hello-vue>
+    <div hidden id="app">
+      <p>{{ greeting }}</p>
+      <reverse-button></reverse-button>
+      <button @click="greeting=greeting.toUpperCase()" type="button">
+        SHOUT
+      </button>
+      <pre v-if="verbose"><code>{{ helloVueProps }}</code></pre>
+      <input type="text" name="suffix" @change="setSuffixFromInput">
+      <hello-vue></hello-vue>
+    </div>
   </body>
 </html>

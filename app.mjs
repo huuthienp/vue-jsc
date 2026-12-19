@@ -5,7 +5,7 @@ import RevBtn from './.app/ui/Reverse/definition.mjs';
 import { addStyle } from './.app/lib/utils.mjs';
 import { registrationWrapper } from './.app/lib/vue-petit-composant.mjs';
 
-const container = document.body;
+const container = document.getElementById('app');
 
 const components = registrationWrapper(
   HelloVue,
@@ -24,6 +24,7 @@ const app = createApp({
   } /* setup */,
   mounted() {
     addStyle(HelloVue.style);
+    container.removeAttribute('hidden');
   } /* mounted */,
 }); /* createApp */
 
