@@ -35,27 +35,23 @@ export default class VuePetitComposant {
 
   async setup({
     /* setup options */
-    baseUrl = null,
+    baseUrl = '',
     scoped = false,
   }) {
-    const { assetNames, scopeConfig } = VuePetitComposant;
+    const {
+      assetNames: names,
+      scopeConfig: { placeholder },
+    } = VuePetitComposant;
+
     if (baseUrl) {
-      const assets = await loadAssetsHttp(baseUrl, {
-        names: assetNames,
-      });
-      Object.assign(this, assets);
+      const { style, template } = await loadAssetsHttp(baseUrl, { names });
+      this.style = style;
+      this.template = template;
     } /* load style and template from one location via http */
 
-    const scope = scoped ? await this.useScope() : '';
-    Object.assign(this, { scope });
-
-    ['style', 'template'].map(asset => {
-      const scopedAsset = this[asset].replaceAll(
-        scopeConfig.placeholder,
-        this.scope
-      );
-      Object.assign(this, { [asset]: scopedAsset });
-    }); // writes scope, or just removes scope placeholder, in assets
+    this.scope = scoped ? await this.useScope() : '';
+    this.style = this.style.replaceAll(placeholder, this.scope);
+    this.template = this.template.replaceAll(placeholder, this.scope);
   } /* async method setup */
 
   async useScope() {
